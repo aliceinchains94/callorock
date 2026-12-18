@@ -1,0 +1,172 @@
+:root {
+  --black: #0d0d0d;
+  --red: #b5202b;
+  --paper: #ece6da;
+  --grey: #8b8b86;
+  --disk: 150px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--paper);
+  font-family: "Work Sans", sans-serif;
+  min-height: 100vh;
+  padding-bottom: 140px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: repeating-linear-gradient(0deg, var(--red) 0 34px, var(--black) 34px 60px);
+}
+
+.portrait {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: 40% 20%;
+  border: 6px solid var(--paper);
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+
+.intro {
+  background: var(--black);
+  padding: 14px 18px;
+  border: 3px solid var(--paper);
+}
+
+.intro h1 {
+  font-family: "Permanent Marker", cursive;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.intro p {
+  margin-top: 8px;
+  color: var(--grey);
+  max-width: 34ch;
+}
+
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  padding: 24px 8px;
+}
+
+.disk {
+  width: var(--disk);
+  color: var(--paper);
+  text-decoration: none;
+  text-align: center;
+  display: block;
+}
+
+.disk img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.disk:hover img,
+.disk:focus-visible img {
+  transform: rotate(180deg) scale(1.06);
+}
+
+.disk:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.name {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0 6px 10px;
+  margin-top: -6px;
+}
+
+.name small {
+  display: block;
+  font-weight: 400;
+  color: var(--grey);
+  margin-top: 2px;
+}
+
+.blue-guy {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 96px;
+  height: 96px;
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  cursor: pointer;
+  z-index: 10;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+
+.blue-guy img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.blue-guy:active { transform: scale(0.9); }
+.blue-guy:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.notes {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 140px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  bottom: 100px;
+  left: var(--x);
+  font-size: var(--size);
+  color: var(--color);
+  animation: rise 1.6s ease-out forwards;
+}
+
+@keyframes rise {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--drift), -75vh) rotate(var(--spin)); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  :root { --disk: calc(50vw - 8px); }
+
+  .top { flex-direction: column; align-items: flex-start; }
+  .portrait { width: 120px; height: 120px; }
+  .intro h1 { font-size: 2rem; }
+  .blue-guy { width: 80px; height: 80px; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  :root { --disk: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disk img { transition: none; }
+  .disk:hover img, .disk:focus-visible img { transform: none; }
+}
